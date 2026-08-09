@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTRACAPITAL - AI Surveillance & Threat Monitoring Platform</title>
+    <meta name="description" content="INTRACAPITAL - Executive Real-Time User Surveillance, Anomaly Detection & AI Threat Protection.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/tracker.js" data-auto-init="true"></script>
+</head>
+<body>
+
+    <!-- Left Sidebar for INTRACAPITAL -->
+    <aside class="sidebar">
+        <div class="brand-box">
+            <div class="brand-logo">⚡</div>
+            <div>
+                <div class="brand-title">INTRACAPITAL</div>
+                <div class="brand-subtitle">AI SURVEILLANCE</div>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-tab="live">
+                <span>📡</span> <span>Live Stream</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="analytics">
+                <span>📊</span> <span>Threat Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="users">
+                <span>👥</span> <span>User Sessions</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="ai-logs">
+                <span>🤖</span> <span>IBM Granite AI</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="embed">
+                <span>⚡</span> <span>Embed Tracker</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-pill">
+                <div class="pulse-dot"></div>
+                <span id="wsStatusText">LIVE CONNECTED</span>
+            </div>
+            <div style="font-size:0.68rem; color:var(--text-dim); margin-top:4px; padding-left:4px;">
+                IBM Granite 4.x Engine Online
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-wrapper">
+
+        <!-- Top Header Bar -->
+        <header class="top-bar">
+            <div>
+                <h1 class="header-title">INTRACAPITAL Real-Time Monitoring</h1>
+                <div class="header-sub">Live user activity logs, click streams, authentication security, and AI threat detection.</div>
+            </div>
+            <div class="header-controls">
+                <button class="btn-secondary" id="gitPushBtn" style="border-color:var(--border-glow); color:var(--accent-cyan);">🚀 Push to GitHub</button>
+                <button class="btn-primary" onclick="window.open('/demo', '_blank')">↗️ Open Target Store Demo</button>
+            </div>
+        </header>
+
+        <!-- Executive Stat Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Events Tracked</div>
+                <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card normal">
+                <div class="stat-label">Normal Operations</div>
+                <div class="stat-value" id="statNormal">0</div>
+            </div>
+            <div class="stat-card review">
+                <div class="stat-label">Under Review</div>
+                <div class="stat-value" id="statReview">0</div>
+            </div>
+            <div class="stat-card flagged">
+                <div class="stat-label">Threats Flagged</div>
+                <div class="stat-value" id="statFlagged">0</div>
+            </div>
+        </section>
+
+        <!-- TAB 1: LIVE STREAM -->
+        <section class="tab-panel active" id="tab-live">
+            <div class="content-grid">
+                
+                <!-- Main Activity Stream Table -->
+                <div class="panel-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h2 class="panel-title">📡 Real-Time User Event Stream</h2>
+                        <button class="btn-secondary" id="refreshBtn">🔄 Refresh Logs</button>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div class="filter-bar">
+                        <select id="filterCategory" class="select-field">
+                            <option value="">All Categories</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Flagged">Flagged Threat</option>
+                        </select>
+                        <input type="text" id="filterUser" class="input-field" placeholder="Filter User ID...">
+                        <input type="text" id="searchInput" class="input-field" placeholder="Search keywords/payloads..." style="flex:1;">
+                    </div>
+
+                    <!-- Live Ticker Table -->
+                    <div class="table-wrapper">
+                        <table class="events-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User ID</th>
+                                    <th>Action Type</th>
+                                    <th>Target Element / URL</th>
+                                    <th>AI Verdict</th>
+                                    <th>Admin Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTableBody">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; color:var(--text-dim); padding:24px;">
+                                        Connecting to live INTRACAPITAL stream...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Side: Anomaly Simulator & High Risk Users -->
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    
+                    <!-- Simulator -->
+                    <div class="panel-card">
+                        <h2 class="panel-title">⚡ Anomaly Simulator</h2>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">
+                            Test INTRACAPITAL AI threat detection engine live:
+                        </p>
+
+                        <div class="sim-grid">
+                            <button class="sim-btn" onclick="simulateUserAction('normal_click')">
+                                <span>✅ Normal User Click</span> <span>🖱️</span>
+                            </button>
+                            <button class="sim-btn" onclick="simulateUserAction('form_submit')">
+                                <span>📝 Standard Form Submit</span> <span>📄</span>
+                            </button>
+                            <button class="sim-btn" onclick="simulateUserAction('sqli_attempt')">
+                                <span style="color:#FCA5A5;">⚠️ SQL Injection Payload</span> <span>💉</span>
+                            </button>
+                            <button class="sim-btn" onclick="simulateUserAction('brute_force')">
+                                <span style="color:#FCA5A5;">🚨 Brute-Force Logins</span> <span>🔐</span>
+                            </button>
+                            <button class="sim-btn" onclick="simulateUserAction('click_bot')">
+                                <span style="color:#FDE047;">🤖 Rapid Click-Bot Rate</span> <span>⚡</span>
+                            </button>
+                            <button class="sim-btn" onclick="simulateUserAction('admin_scan')">
+                                <span style="color:#FCA5A5;">🔑 Sensitive Admin Probe</span> <span>🚫</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Top Suspicious Users Leaderboard -->
+                    <div class="panel-card">
+                        <h2 class="panel-title">🎯 High Risk Users</h2>
+                        <div id="topUsersList" style="display:flex; flex-direction:column; gap:10px;">
+                            <div style="font-size:0.82rem; color:var(--text-dim); text-align:center; padding:12px;">Evaluating user session profiles...</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: THREAT ANALYTICS -->
+        <section class="tab-panel" id="tab-analytics">
+            <div class="panel-card">
+                <h2 class="panel-title">📊 Threat Vector Analytics</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Distribution of detected user action anomalies across your app.</p>
+                
+                <div class="stats-grid" style="margin-top:16px;">
+                    <div class="stat-card">
+                        <div class="stat-label">SQL Injections Blocked</div>
+                        <div class="stat-value" style="color:var(--flagged-color);" id="sqliCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Brute-Force Attacks</div>
+                        <div class="stat-value" style="color:var(--review-color);" id="bruteCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Click-Bot Anomalies</div>
+                        <div class="stat-value" style="color:var(--accent-blue);" id="botCount">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: USER SESSIONS -->
+        <section class="tab-panel" id="tab-users">
+            <div class="panel-card">
+                <h2 class="panel-title">👥 User Session Profiles</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Track user velocity, total events, and individual risk scores.</p>
+                <div id="userSessionsGrid" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: IBM GRANITE AI LOGS -->
+        <section class="tab-panel" id="tab-ai-logs">
+            <div class="panel-card">
+                <h2 class="panel-title">🤖 IBM Granite LLM & ChromaDB RAG Logs</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Explainable RAG prompt formulation and similarity distance matches.</p>
+                <div style="background:rgba(4, 7, 17, 0.8); border:1px solid var(--border-color); border-radius:12px; padding:18px; font-family:var(--font-mono); font-size:0.82rem; color:#A5B4FC; max-height:420px; overflow-y:auto;" id="aiLogsBox">
+                    Listening for INTRACAPITAL AI classification jobs...
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: EMBED TRACKER CODE -->
+        <section class="tab-panel" id="tab-embed">
+            <div class="panel-card">
+                <h2 class="panel-title">⚡ Client Tracking Snippet</h2>
+                <p style="font-size:0.88rem; color:var(--text-muted);">To track user actions on any web app, embed this script before your `</body>` tag:</p>
+
+                <div style="background:rgba(4, 7, 17, 0.9); border:1px solid var(--border-glow); border-radius:12px; padding:18px; font-family:var(--font-mono); font-size:0.88rem; color:#38BDF8; margin:16px 0;">
+                    &lt;script src="http://localhost:8000/tracker.js" data-auto-init="true"&gt;&lt;/script&gt;
+                </div>
+
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-top:16px;">Custom Event API:</h3>
+                <div style="background:rgba(0,0,0,0.3); border:1px solid var(--border-color); border-radius:12px; padding:16px; font-family:var(--font-mono); font-size:0.82rem; color:#E2E8F0;">
+                    // Track custom user events:<br>
+                    WatchtowerTracker.track('purchase', 'button#checkout', { amount: 129.99 });<br><br>
+                    // Track failed actions:<br>
+                    WatchtowerTracker.trackFailedAction('invalid_password', { attempt: 3 });
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal: Explainable AI Diagnosis & Human Override -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:14px;">
+                <div>
+                    <h3 style="font-family:var(--font-heading); font-size:1.25rem;">INTRACAPITAL AI Diagnosis</h3>
+                    <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+                        Event ID: <span id="modalEventId" style="font-family:var(--font-mono); color:#93C5FD;">-</span> | User: <span id="modalUserId" class="user-tag">-</span>
+                    </div>
+                </div>
+                <button class="btn-secondary" id="closeModalBtn" style="font-size:1.2rem; padding:4px 10px;">&times;</button>
+            </div>
+
+            <!-- Status & Confidence -->
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(4, 7, 17, 0.6); padding:16px; border-radius:14px; border:1px solid var(--border-color);">
+                <div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Effective Status</div>
+                    <div style="margin-top:4px;" id="modalBadge" class="badge Normal">Normal</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Confidence Score</div>
+                    <div style="font-family:var(--font-heading); font-size:1.4rem; font-weight:800; color:#00F2FE;" id="modalConfidence">0%</div>
+                </div>
+            </div>
+
+            <!-- Target action -->
+            <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">Target Action & Element:</div>
+                <div id="modalAction" style="font-family:var(--font-mono); font-size:0.85rem; color:#E2E8F0; background:rgba(255,255,255,0.04); padding:10px 14px; border-radius:8px;">-</div>
+            </div>
+
+            <!-- IBM Granite Reasoning -->
+            <div style="background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.25); border-radius:14px; padding:18px;">
+                <div style="font-size:0.85rem; font-weight:700; color:#A5B4FC; margin-bottom:6px;">🤖 IBM Granite Explainable AI Reasoning (RAG):</div>
+                <p style="font-size:0.92rem; color:#E2E8F0; line-height:1.5;" id="modalReasoning">-</p>
+            </div>
+
+            <!-- Threat Risk Indicators -->
+            <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">Threat Signals Detected:</div>
+                <ul id="modalRiskFactors" style="font-size:0.85rem; list-style:none; display:flex; flex-direction:column; gap:4px;"></ul>
+            </div>
+
+            <!-- RAG Vector Memory -->
+            <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">ChromaDB Vector Context Matches:</div>
+                <div style="background:rgba(0,0,0,0.3); border:1px solid var(--border-color); border-radius:10px; padding:14px; font-family:var(--font-mono); font-size:0.8rem; color:#CBD5E1; max-height:130px; overflow-y:auto;" id="modalRagContext">No prior vector context.</div>
+            </div>
+
+            <!-- Human-in-the-Loop Override Controls -->
+            <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid var(--border-color); padding-top:16px;">
+                <input type="text" id="reviewNotesInput" class="input-field" placeholder="Admin rationale notes for override...">
+                
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button class="btn-primary" style="background:var(--normal-bg); border:1px solid var(--normal-border); color:var(--normal-color);" id="btnApprove">✓ Mark Approved (Normal)</button>
+                    <button class="btn-primary" style="background:var(--review-bg); border:1px solid var(--review-border); color:var(--review-color);" id="btnMarkReview">⏳ Under Review</button>
+                    <button class="btn-primary" style="background:var(--flagged-bg); border:1px solid var(--flagged-border); color:var(--flagged-color);" id="btnFlag">🚨 Flag & Block Threat</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
